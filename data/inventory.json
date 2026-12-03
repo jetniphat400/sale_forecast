@@ -2,7 +2,7 @@
   "snapshot": {
     "source_table": "[salewarehouse].[dbo].[Cube_Inventory_Exact]",
     "loaded_at": "2026-12-02 21:43:29.277000",
-    "generated_at": "2026-12-03T03:30:33Z",
+    "generated_at": "2026-12-03T07:01:12Z",
     "refresh_cadence": "unknown"
   },
   "backlog": {
