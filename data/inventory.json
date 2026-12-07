@@ -1,22 +1,22 @@
 {
   "snapshot": {
     "source_table": "[salewarehouse].[dbo].[Cube_Inventory_Exact]",
-    "loaded_at": "2026-12-02 21:43:29.277000",
-    "generated_at": "2026-12-03T07:01:12Z",
+    "loaded_at": "2026-12-06 21:43:27.890000",
+    "generated_at": "2026-12-07T03:30:49Z",
     "refresh_cadence": "unknown"
   },
   "backlog": {
     "source_table": "[salewarehouse].[dbo].[Cube_CES]",
     "status_filter": "Backlog",
-    "loaded_at": "2026-12-03 07:49:08.213000",
+    "loaded_at": "2026-12-07 07:39:08.880000",
     "scope_note": "SWITCHED 2026-09-25 (task 2a, Part 5; DATA_MAP.md Trap 23) from the Cube_Backlog TABLE to Cube_CES rows with Status='Backlog' -- METRICS.md Sec.14's literal confirmed-demand source. Cube_Backlog is known to lag Cube_CES by ~14 hours and can hold already-delivered pairs (DATA_MAP.md Trap 5). Deduplicated on (contract, item) per METRICS.md Sec.14's exact text -- see reserved_change_report below for the before/after total and the list of codes whose value changed.",
-    "rows_used": 133,
-    "raw_rows_before_dedup": 769,
+    "rows_used": 131,
+    "raw_rows_before_dedup": 729,
     "reserved_change_report": {
-      "new_total_cube_ces_backlog": 29525.0,
-      "new_codes_with_reserved": 133
+      "new_total_cube_ces_backlog": 24466.0,
+      "new_codes_with_reserved": 131
     },
-    "detail_rows_written": 769,
+    "detail_rows_written": 729,
     "detail_note": "Every item's backlog_rows are its Cube_CES Status='Backlog' rows, deduplicated on (contract, item) per METRICS.md Sec.14 -- 'backlog_from' names the source table (Cube_CES), replacing the old Cube_Backlog-specific column of the same name."
   },
   "warehouses": [
@@ -158,32 +158,32 @@
   ],
   "totals": {
     "codes": 445,
-    "has_stock": 163,
-    "zero_stock": 226,
+    "has_stock": 162,
+    "zero_stock": 227,
     "no_db_record": 56,
-    "codes_with_backlog": 133,
-    "backlog_total": 29525.0,
-    "available_positive": 115,
-    "available_zero": 198,
-    "available_negative": 76,
+    "codes_with_backlog": 131,
+    "backlog_total": 24466.0,
+    "available_positive": 112,
+    "available_zero": 203,
+    "available_negative": 74,
     "available_unknown": 56,
-    "available_total": 169541.0
+    "available_total": 176196.0
   },
   "sellable_split_totals": {
     "by_division": {
       "PEM101": {
-        "sellable_total": 175872.0,
-        "staging_total": 1308.0,
-        "elsewhere_total": 21143.0
+        "sellable_total": 174819.0,
+        "staging_total": 3899.0,
+        "elsewhere_total": 21144.0
       },
       "PEM107": {
-        "sellable_total": 276.0,
-        "staging_total": 38.0,
+        "sellable_total": 258.0,
+        "staging_total": 44.0,
         "elsewhere_total": 340.0
       },
       "PEM103": {
         "sellable_total": 26.0,
-        "staging_total": 17.0,
+        "staging_total": 54.0,
         "elsewhere_total": 0.0
       }
     },
@@ -644,11 +644,11 @@
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 16.0
+          "qty": 18.0
         },
         {
           "code": "FG21",
-          "qty": 5.0
+          "qty": 3.0
         }
       ],
       "backlog_rows": [],
@@ -940,9 +940,9 @@
       "type": "Fuse Holder",
       "description": "22kV 8kA 100A",
       "state": "has_stock",
-      "qty": 2054.0,
+      "qty": 1904.0,
       "backlog": 3.0,
-      "available": 2051.0,
+      "available": 1901.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -951,7 +951,7 @@
         },
         {
           "code": "WH21",
-          "qty": 2016.0
+          "qty": 1866.0
         }
       ],
       "backlog_rows": [
@@ -961,14 +961,14 @@
           "customer": "CS07432",
           "quantity": 3.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 2054.0,
+        "sellable_qty": 1904.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -980,9 +980,9 @@
       "type": "Fuse Holder",
       "description": "22kV 12kA 100A",
       "state": "has_stock",
-      "qty": 11149.0,
-      "backlog": 136.0,
-      "available": 11013.0,
+      "qty": 13398.0,
+      "backlog": 40.0,
+      "available": 13358.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -991,34 +991,18 @@
         },
         {
           "code": "FG01",
-          "qty": 748.0
+          "qty": 652.0
+        },
+        {
+          "code": "QA",
+          "qty": 2400.0
         },
         {
           "code": "WH21",
-          "qty": 10400.0
+          "qty": 10345.0
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07580",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 60.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07614",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 36.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07719",
           "job": null,
@@ -1032,8 +1016,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 11148.0,
-        "staging_qty": 0.0,
+        "sellable_qty": 10997.0,
+        "staging_qty": 2400.0,
         "elsewhere_qty": 1.0
       }
     },
@@ -1098,9 +1082,9 @@
       "type": "Fuse Holder",
       "description": "38kV New 100A",
       "state": "has_stock",
-      "qty": 6449.0,
+      "qty": 6329.0,
       "backlog": 0.0,
-      "available": 6449.0,
+      "available": 6329.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -1109,13 +1093,13 @@
         },
         {
           "code": "WH21",
-          "qty": 6438.0
+          "qty": 6318.0
         }
       ],
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 6449.0,
+        "sellable_qty": 6329.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -1152,14 +1136,14 @@
       "type": "High Voltage Distribution Fuse Cutout",
       "description": "22kV 8kA 100Amp",
       "state": "has_stock",
-      "qty": 491.0,
-      "backlog": 2102.0,
-      "available": -1611.0,
+      "qty": 417.0,
+      "backlog": 2107.0,
+      "available": -1690.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 268.0
+          "qty": 306.0
         },
         {
           "code": "FG02",
@@ -1167,11 +1151,11 @@
         },
         {
           "code": "FG21",
-          "qty": 184.0
+          "qty": 75.0
         },
         {
           "code": "FMTO",
-          "qty": 18.0
+          "qty": 15.0
         },
         {
           "code": "FMTS",
@@ -1384,16 +1368,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07367",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07373",
           "job": null,
           "customer": "CS07785",
@@ -1444,16 +1418,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07532",
-          "job": null,
-          "customer": "CS09102",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07539",
           "job": null,
           "customer": "CS07785",
@@ -1491,16 +1455,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-15",
           "plan_delivery_date": "2026-12-15",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07730",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
           "backlog_from": "Cube_CES"
         },
         {
@@ -1552,12 +1506,32 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07765",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 6.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 8.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 452.0,
-        "staging_qty": 21.0,
+        "sellable_qty": 381.0,
+        "staging_qty": 18.0,
         "elsewhere_qty": 18.0
       }
     },
@@ -1568,14 +1542,18 @@
       "type": "High Voltage Distribution Fuse Cutout",
       "description": "22kV 12kA 100Amp",
       "state": "has_stock",
-      "qty": 783.0,
-      "backlog": 1360.0,
-      "available": -577.0,
+      "qty": 1030.0,
+      "backlog": 1129.0,
+      "available": -99.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 783.0
+          "qty": 730.0
+        },
+        {
+          "code": "FMTS",
+          "qty": 300.0
         }
       ],
       "backlog_rows": [
@@ -1584,16 +1562,6 @@
           "job": null,
           "customer": "CS06764",
           "quantity": 20.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07520",
-          "job": null,
-          "customer": "CS08695",
-          "quantity": 176.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
           "plan_delivery_date": "2026-12-11",
@@ -1620,43 +1588,13 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07580",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 80.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07585",
-          "job": null,
-          "customer": "CS06836",
-          "quantity": 50.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07597",
           "job": null,
           "customer": "CS08738",
           "quantity": 52.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07614",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 90.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -1685,8 +1623,8 @@
           "customer": "CS10438",
           "quantity": 100.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -1725,8 +1663,8 @@
           "customer": "CS04704",
           "quantity": 30.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-10",
-          "plan_delivery_date": "2026-12-10",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -1738,12 +1676,32 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07788",
+          "job": null,
+          "customer": "CS09849",
+          "quantity": 120.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07790",
+          "job": null,
+          "customer": "CS07449",
+          "quantity": 45.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 783.0,
-        "staging_qty": 0.0,
+        "sellable_qty": 730.0,
+        "staging_qty": 300.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -1754,22 +1712,18 @@
       "type": "High Voltage Distribution Fuse Cutout",
       "description": "22kV 12kA 200Amp",
       "state": "has_stock",
-      "qty": 57.0,
-      "backlog": 215.0,
-      "available": -158.0,
+      "qty": 79.0,
+      "backlog": 206.0,
+      "available": -127.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 45.0
+          "qty": 30.0
         },
         {
           "code": "FG21",
-          "qty": 9.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 3.0
+          "qty": 49.0
         }
       ],
       "backlog_rows": [
@@ -1802,22 +1756,12 @@
           "delivery_date": "2026-12-16",
           "plan_delivery_date": "2026-12-16",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07718",
-          "job": null,
-          "customer": "CS01806",
-          "quantity": 9.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 54.0,
-        "staging_qty": 3.0,
+        "sellable_qty": 79.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -1919,14 +1863,14 @@
       "type": "High Voltage Distribution Fuse Cutout",
       "description": "33kV 8kA 100Amp",
       "state": "has_stock",
-      "qty": 524.0,
-      "backlog": 39.0,
-      "available": 485.0,
+      "qty": 393.0,
+      "backlog": 24.0,
+      "available": 369.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 352.0
+          "qty": 221.0
         },
         {
           "code": "FG21",
@@ -1983,21 +1927,11 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07681",
-          "job": null,
-          "customer": "CS00894",
-          "quantity": 15.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 524.0,
+        "sellable_qty": 393.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -2009,14 +1943,14 @@
       "type": "High Voltage Distribution Fuse Cutout",
       "description": "33kV 8kA 100Amp New",
       "state": "has_stock",
-      "qty": 119.0,
-      "backlog": 18.0,
+      "qty": 104.0,
+      "backlog": 3.0,
       "available": 101.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 73.0
+          "qty": 58.0
         },
         {
           "code": "FG21",
@@ -2033,21 +1967,11 @@
           "delivery_date": "2026-12-24",
           "plan_delivery_date": "2026-12-24",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07681",
-          "job": null,
-          "customer": "CS00894",
-          "quantity": 15.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 119.0,
+        "sellable_qty": 104.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -2183,9 +2107,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 3 Amp",
       "state": "has_stock",
-      "qty": 4634.0,
-      "backlog": 1419.0,
-      "available": 3215.0,
+      "qty": 7599.0,
+      "backlog": 1105.0,
+      "available": 6494.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -2194,15 +2118,15 @@
         },
         {
           "code": "FG01",
-          "qty": 3903.0
+          "qty": 3502.0
         },
         {
           "code": "FG21",
-          "qty": 450.0
+          "qty": 3838.0
         },
         {
           "code": "FMTO",
-          "qty": 40.0
+          "qty": 18.0
         },
         {
           "code": "FMTS",
@@ -2445,16 +2369,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07367",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07373",
           "job": null,
           "customer": "CS07785",
@@ -2515,16 +2429,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07532",
-          "job": null,
-          "customer": "CS09102",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07539",
           "job": null,
           "customer": "CS07785",
@@ -2540,28 +2444,8 @@
           "customer": "CS08738",
           "quantity": 35.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07649",
-          "job": null,
-          "customer": "CS04858",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 360.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -2615,26 +2499,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07726",
-          "job": null,
-          "customer": "CS05727",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07730",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07734",
           "job": null,
           "customer": "CS07785",
@@ -2683,12 +2547,42 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07765",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07789",
+          "job": null,
+          "customer": "CS09293",
+          "quantity": 50.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 8.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 4353.0,
-        "staging_qty": 43.0,
+        "sellable_qty": 7340.0,
+        "staging_qty": 21.0,
         "elsewhere_qty": 238.0
       }
     },
@@ -2699,9 +2593,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 6 Amp",
       "state": "has_stock",
-      "qty": 5673.0,
-      "backlog": 1396.0,
-      "available": 4277.0,
+      "qty": 5139.0,
+      "backlog": 932.0,
+      "available": 4207.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -2710,15 +2604,11 @@
         },
         {
           "code": "FG01",
-          "qty": 3712.0
+          "qty": 3181.0
         },
         {
           "code": "FG21",
           "qty": 1945.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 3.0
         }
       ],
       "backlog_rows": [
@@ -2813,33 +2703,13 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 154.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07597",
           "job": null,
           "customer": "CS08738",
           "quantity": 21.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 360.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -2851,12 +2721,22 @@
           "delivery_date": "2026-12-15",
           "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07789",
+          "job": null,
+          "customer": "CS09293",
+          "quantity": 50.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5657.0,
-        "staging_qty": 3.0,
+        "sellable_qty": 5126.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 13.0
       }
     },
@@ -2867,9 +2747,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 8 Amp",
       "state": "has_stock",
-      "qty": 6034.0,
-      "backlog": 940.0,
-      "available": 5094.0,
+      "qty": 5498.0,
+      "backlog": 500.0,
+      "available": 4998.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -2878,7 +2758,7 @@
         },
         {
           "code": "FG01",
-          "qty": 3530.0
+          "qty": 2994.0
         },
         {
           "code": "FG21",
@@ -2907,26 +2787,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 130.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 360.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07719",
           "job": null,
           "customer": "CS09293",
@@ -2935,11 +2795,21 @@
           "delivery_date": "2026-12-15",
           "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07789",
+          "job": null,
+          "customer": "CS09293",
+          "quantity": 50.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5950.0,
+        "sellable_qty": 5414.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 84.0
       }
@@ -2951,9 +2821,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 10 Amp",
       "state": "has_stock",
-      "qty": 9555.0,
-      "backlog": 1159.0,
-      "available": 8396.0,
+      "qty": 9150.0,
+      "backlog": 812.0,
+      "available": 8338.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -2962,7 +2832,7 @@
         },
         {
           "code": "FG01",
-          "qty": 5462.0
+          "qty": 5057.0
         },
         {
           "code": "FG21",
@@ -2988,16 +2858,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-11",
           "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 400.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
           "backlog_from": "Cube_CES"
         },
         {
@@ -3029,11 +2889,31 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07765",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07789",
+          "job": null,
+          "customer": "CS09293",
+          "quantity": 50.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 9500.0,
+        "sellable_qty": 9095.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 55.0
       }
@@ -3045,9 +2925,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 15 Amp",
       "state": "has_stock",
-      "qty": 5768.0,
-      "backlog": 759.0,
-      "available": 5009.0,
+      "qty": 6412.0,
+      "backlog": 509.0,
+      "available": 5903.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -3056,11 +2936,11 @@
         },
         {
           "code": "FG01",
-          "qty": 3878.0
+          "qty": 3422.0
         },
         {
           "code": "FG21",
-          "qty": 1877.0
+          "qty": 2977.0
         }
       ],
       "backlog_rows": [
@@ -3085,16 +2965,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 400.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07720",
           "job": null,
           "customer": "CS07782",
@@ -3103,11 +2973,31 @@
           "delivery_date": "2026-12-09",
           "plan_delivery_date": "2026-12-09",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07789",
+          "job": null,
+          "customer": "CS09293",
+          "quantity": 50.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07790",
+          "job": null,
+          "customer": "CS07449",
+          "quantity": 100.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5755.0,
+        "sellable_qty": 6399.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 13.0
       }
@@ -3119,9 +3009,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 20 Amp",
       "state": "has_stock",
-      "qty": 5683.0,
-      "backlog": 913.0,
-      "available": 4770.0,
+      "qty": 5266.0,
+      "backlog": 1043.0,
+      "available": 4223.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -3130,7 +3020,7 @@
         },
         {
           "code": "FG01",
-          "qty": 4174.0
+          "qty": 3757.0
         },
         {
           "code": "FG21",
@@ -3158,24 +3048,24 @@
           "customer": "CS08738",
           "quantity": 13.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07701",
+          "doc_id": "CTR-2026-07790",
           "job": null,
-          "customer": "CS07619",
-          "quantity": 400.0,
+          "customer": "CS07449",
+          "quantity": 530.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 4882.0,
+        "sellable_qty": 4465.0,
         "staging_qty": 800.0,
         "elsewhere_qty": 1.0
       }
@@ -3187,18 +3077,18 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 25 Amp",
       "state": "has_stock",
-      "qty": 4162.0,
-      "backlog": 1586.0,
-      "available": 2576.0,
+      "qty": 4953.0,
+      "backlog": 1716.0,
+      "available": 3237.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 3423.0
+          "qty": 3014.0
         },
         {
           "code": "FG21",
-          "qty": 739.0
+          "qty": 1939.0
         }
       ],
       "backlog_rows": [
@@ -3238,24 +3128,24 @@
           "customer": "CS08738",
           "quantity": 30.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07701",
+          "doc_id": "CTR-2026-07790",
           "job": null,
-          "customer": "CS07619",
-          "quantity": 400.0,
+          "customer": "CS07449",
+          "quantity": 530.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 4162.0,
+        "sellable_qty": 4953.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3267,14 +3157,14 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 30 Amp",
       "state": "has_stock",
-      "qty": 5942.0,
-      "backlog": 973.0,
-      "available": 4969.0,
+      "qty": 5361.0,
+      "backlog": 953.0,
+      "available": 4408.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 5314.0
+          "qty": 4733.0
         },
         {
           "code": "FG21",
@@ -3313,39 +3203,29 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 150.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07597",
           "job": null,
           "customer": "CS08738",
           "quantity": 50.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07701",
+          "doc_id": "CTR-2026-07790",
           "job": null,
-          "customer": "CS07619",
-          "quantity": 400.0,
+          "customer": "CS07449",
+          "quantity": 530.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5942.0,
+        "sellable_qty": 5361.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3357,18 +3237,18 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 40 Amp",
       "state": "has_stock",
-      "qty": 3020.0,
+      "qty": 3197.0,
       "backlog": 711.0,
-      "available": 2309.0,
+      "available": 2486.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 2751.0
+          "qty": 2528.0
         },
         {
           "code": "FG21",
-          "qty": 269.0
+          "qty": 669.0
         }
       ],
       "backlog_rows": [
@@ -3403,19 +3283,19 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07701",
+          "doc_id": "CTR-2026-07790",
           "job": null,
-          "customer": "CS07619",
+          "customer": "CS07449",
           "quantity": 200.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 3020.0,
+        "sellable_qty": 3197.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3427,14 +3307,14 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 50 Amp",
       "state": "has_stock",
-      "qty": 3980.0,
-      "backlog": 280.0,
-      "available": 3700.0,
+      "qty": 3894.0,
+      "backlog": 220.0,
+      "available": 3674.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 3380.0
+          "qty": 3294.0
         },
         {
           "code": "FG21",
@@ -3453,16 +3333,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 60.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07672",
           "job": null,
           "customer": "CS09407",
@@ -3475,7 +3345,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 3980.0,
+        "sellable_qty": 3894.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3487,14 +3357,14 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 65 Amp",
       "state": "has_stock",
-      "qty": 2515.0,
-      "backlog": 160.0,
-      "available": 2355.0,
+      "qty": 2445.0,
+      "backlog": 100.0,
+      "available": 2345.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 1885.0
+          "qty": 1815.0
         },
         {
           "code": "FG21",
@@ -3502,16 +3372,6 @@
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 60.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07672",
           "job": null,
@@ -3525,7 +3385,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 2515.0,
+        "sellable_qty": 2445.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3537,14 +3397,14 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 100 Amp",
       "state": "has_stock",
-      "qty": 308.0,
+      "qty": 288.0,
       "backlog": 12.0,
-      "available": 296.0,
+      "available": 276.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 247.0
+          "qty": 227.0
         },
         {
           "code": "FG21",
@@ -3575,7 +3435,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 308.0,
+        "sellable_qty": 288.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -3616,9 +3476,9 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 200 Amp",
       "state": "has_stock",
-      "qty": 337.0,
+      "qty": 327.0,
       "backlog": 0.0,
-      "available": 337.0,
+      "available": 327.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -3627,7 +3487,7 @@
         },
         {
           "code": "FG01",
-          "qty": 233.0
+          "qty": 223.0
         },
         {
           "code": "FG21",
@@ -3637,7 +3497,7 @@
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 334.0,
+        "sellable_qty": 324.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 3.0
       }
@@ -3649,22 +3509,18 @@
       "type": "High Voltage Distribution Fuse link",
       "description": "22kV 140 Amp",
       "state": "has_stock",
-      "qty": 479.0,
+      "qty": 456.0,
       "backlog": 6.0,
-      "available": 473.0,
+      "available": 450.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 289.0
+          "qty": 269.0
         },
         {
           "code": "FG21",
           "qty": 187.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 3.0
         }
       ],
       "backlog_rows": [
@@ -3681,8 +3537,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 476.0,
-        "staging_qty": 3.0,
+        "sellable_qty": 456.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -4334,9 +4190,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 32A ",
       "state": "has_stock",
-      "qty": 4592.0,
+      "qty": 4591.0,
       "backlog": 0.0,
-      "available": 4592.0,
+      "available": 4591.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4345,7 +4201,7 @@
         },
         {
           "code": "FG01",
-          "qty": 2741.0
+          "qty": 2740.0
         },
         {
           "code": "FG21",
@@ -4355,7 +4211,7 @@
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 2756.0,
+        "sellable_qty": 2755.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1836.0
       }
@@ -4367,9 +4223,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 50A ",
       "state": "has_stock",
-      "qty": 3821.0,
+      "qty": 3818.0,
       "backlog": 300.0,
-      "available": 3521.0,
+      "available": 3518.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4378,7 +4234,7 @@
         },
         {
           "code": "FG01",
-          "qty": 2041.0
+          "qty": 2038.0
         },
         {
           "code": "FG21",
@@ -4399,7 +4255,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 2061.0,
+        "sellable_qty": 2058.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1760.0
       }
@@ -4411,9 +4267,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 80A ",
       "state": "has_stock",
-      "qty": 5964.0,
-      "backlog": 1170.0,
-      "available": 4794.0,
+      "qty": 5212.0,
+      "backlog": 920.0,
+      "available": 4292.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4422,7 +4278,7 @@
         },
         {
           "code": "FG01",
-          "qty": 4226.0
+          "qty": 3474.0
         },
         {
           "code": "FG21",
@@ -4456,8 +4312,8 @@
           "customer": "CS08738",
           "quantity": 100.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -4466,18 +4322,8 @@
           "customer": "CS10438",
           "quantity": 200.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 250.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -4503,7 +4349,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 4310.0,
+        "sellable_qty": 3558.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1654.0
       }
@@ -4515,9 +4361,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 100A ",
       "state": "has_stock",
-      "qty": 7456.0,
-      "backlog": 2453.0,
-      "available": 5003.0,
+      "qty": 5547.0,
+      "backlog": 1053.0,
+      "available": 4494.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4526,7 +4372,7 @@
         },
         {
           "code": "FG01",
-          "qty": 4555.0
+          "qty": 2646.0
         },
         {
           "code": "FG21",
@@ -4565,23 +4411,13 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 150.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07597",
           "job": null,
           "customer": "CS08738",
           "quantity": 45.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -4590,18 +4426,8 @@
           "customer": "CS10438",
           "quantity": 100.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 250.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -4613,21 +4439,11 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07736",
-          "job": null,
-          "customer": "CS08292",
-          "quantity": 1000.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-18",
-          "plan_delivery_date": "2026-12-18",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5231.0,
+        "sellable_qty": 3322.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 2225.0
       }
@@ -4639,9 +4455,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 160A ",
       "state": "has_stock",
-      "qty": 4700.0,
-      "backlog": 1200.0,
-      "available": 3500.0,
+      "qty": 4298.0,
+      "backlog": 800.0,
+      "available": 3498.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4650,7 +4466,7 @@
         },
         {
           "code": "FG01",
-          "qty": 3639.0
+          "qty": 3237.0
         },
         {
           "code": "FG02",
@@ -4683,39 +4499,19 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 150.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07691",
           "job": null,
           "customer": "CS10438",
           "quantity": 400.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07701",
-          "job": null,
-          "customer": "CS07619",
-          "quantity": 250.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 3699.0,
+        "sellable_qty": 3297.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1001.0
       }
@@ -4727,8 +4523,8 @@
       "type": "HRC fuse",
       "description": "HRC fuse 200A ",
       "state": "has_stock",
-      "qty": 3311.0,
-      "backlog": 230.0,
+      "qty": 3201.0,
+      "backlog": 120.0,
       "available": 3081.0,
       "in_forecast_scope": true,
       "by_warehouse": [
@@ -4738,7 +4534,7 @@
         },
         {
           "code": "FG01",
-          "qty": 1686.0
+          "qty": 1576.0
         },
         {
           "code": "FG21",
@@ -4746,16 +4542,6 @@
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 110.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07672",
           "job": null,
@@ -4769,7 +4555,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1712.0,
+        "sellable_qty": 1602.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1599.0
       }
@@ -4781,9 +4567,9 @@
       "type": "HRC fuse",
       "description": "HRC fuse 250A ",
       "state": "has_stock",
-      "qty": 3131.0,
-      "backlog": 247.0,
-      "available": 2884.0,
+      "qty": 2974.0,
+      "backlog": 120.0,
+      "available": 2854.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4792,7 +4578,7 @@
         },
         {
           "code": "FG01",
-          "qty": 1699.0
+          "qty": 1542.0
         },
         {
           "code": "FG21",
@@ -4800,16 +4586,6 @@
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 127.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07672",
           "job": null,
@@ -4823,7 +4599,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1731.0,
+        "sellable_qty": 1574.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1400.0
       }
@@ -4956,9 +4732,9 @@
       "type": "Low Tension Fuse Switch",
       "description": "500V 400Amp Private",
       "state": "has_stock",
-      "qty": 1282.0,
+      "qty": 1142.0,
       "backlog": 3100.0,
-      "available": -1818.0,
+      "available": -1958.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -4967,7 +4743,7 @@
         },
         {
           "code": "FG01",
-          "qty": 702.0
+          "qty": 862.0
         },
         {
           "code": "FG02",
@@ -4975,7 +4751,7 @@
         },
         {
           "code": "FG21",
-          "qty": 562.0
+          "qty": 262.0
         }
       ],
       "backlog_rows": [
@@ -5022,7 +4798,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1264.0,
+        "sellable_qty": 1124.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 18.0
       }
@@ -5034,9 +4810,9 @@
       "type": "Low Tension Fuse Switch",
       "description": "500V 400Amp PEA",
       "state": "has_stock",
-      "qty": 2253.0,
-      "backlog": 790.0,
-      "available": 1463.0,
+      "qty": 2083.0,
+      "backlog": 320.0,
+      "available": 1763.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -5045,7 +4821,7 @@
         },
         {
           "code": "FG01",
-          "qty": 1512.0
+          "qty": 1342.0
         },
         {
           "code": "FG21",
@@ -5074,49 +4850,19 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07579",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 70.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07674",
-          "job": null,
-          "customer": "CS09293",
-          "quantity": 200.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07691",
           "job": null,
           "customer": "CS10438",
           "quantity": 100.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07736",
-          "job": null,
-          "customer": "CS08292",
-          "quantity": 200.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-18",
-          "plan_delivery_date": "2026-12-18",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1957.0,
+        "sellable_qty": 1787.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 296.0
       }
@@ -5128,9 +4874,9 @@
       "type": "Low Voltage Surge Arrester",
       "description": "LOZA, Silicone Housing",
       "state": "has_stock",
-      "qty": 5410.0,
+      "qty": 7010.0,
       "backlog": 0.0,
-      "available": 5410.0,
+      "available": 7010.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -5143,13 +4889,13 @@
         },
         {
           "code": "FG21",
-          "qty": 700.0
+          "qty": 2300.0
         }
       ],
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 3418.0,
+        "sellable_qty": 5018.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 1992.0
       }
@@ -5244,22 +4990,17 @@
       "category": "Surge Arrester",
       "type": "Medium Voltage Surge Arrester",
       "description": "9kV 5kA type LAZ-P09",
-      "state": "has_stock",
-      "qty": 9.0,
+      "state": "zero_stock",
+      "qty": 0.0,
       "backlog": 0.0,
-      "available": 9.0,
+      "available": 0.0,
       "in_forecast_scope": true,
-      "by_warehouse": [
-        {
-          "code": "FMTO",
-          "qty": 9.0
-        }
-      ],
+      "by_warehouse": [],
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 9.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -5330,9 +5071,9 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "21kV 5kA type LAZ-P21 Private",
       "state": "has_stock",
-      "qty": 1496.0,
-      "backlog": 192.0,
-      "available": 1304.0,
+      "qty": 1355.0,
+      "backlog": 159.0,
+      "available": 1196.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -5341,7 +5082,7 @@
         },
         {
           "code": "FG01",
-          "qty": 655.0
+          "qty": 544.0
         },
         {
           "code": "FG02",
@@ -5349,15 +5090,15 @@
         },
         {
           "code": "FG21",
-          "qty": 762.0
+          "qty": 756.0
         },
         {
           "code": "FMTO",
-          "qty": 6.0
+          "qty": 9.0
         },
         {
           "code": "FMTS",
-          "qty": 30.0
+          "qty": 3.0
         }
       ],
       "backlog_rows": [
@@ -5552,26 +5293,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07532",
-          "job": null,
-          "customer": "CS09102",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07702",
-          "job": null,
-          "customer": "CS09004",
-          "quantity": 30.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07706",
           "job": null,
           "customer": "CS07785",
@@ -5624,8 +5345,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1417.0,
-        "staging_qty": 36.0,
+        "sellable_qty": 1300.0,
+        "staging_qty": 12.0,
         "elsewhere_qty": 43.0
       }
     },
@@ -5693,8 +5414,8 @@
       "description": "21kV 5kA type LAZ-P21 PEA",
       "state": "has_stock",
       "qty": 199.0,
-      "backlog": 170.0,
-      "available": 29.0,
+      "backlog": 90.0,
+      "available": 109.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -5704,33 +5425,23 @@
       ],
       "backlog_rows": [
         {
-          "doc_id": "CTR-2026-07614",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 10.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07650",
-          "job": null,
-          "customer": "CS06091",
-          "quantity": 110.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07731",
           "job": null,
           "customer": "CS04704",
           "quantity": 50.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-10",
-          "plan_delivery_date": "2026-12-10",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07790",
+          "job": null,
+          "customer": "CS07449",
+          "quantity": 40.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -5748,14 +5459,18 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "21kV 5kA type LAZ-P21 Transformer",
       "state": "has_stock",
-      "qty": 3.0,
+      "qty": 9.0,
       "backlog": 823.0,
-      "available": -820.0,
+      "available": -814.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
           "qty": 3.0
+        },
+        {
+          "code": "FMTO",
+          "qty": 6.0
         }
       ],
       "backlog_rows": [
@@ -5793,7 +5508,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 3.0,
-        "staging_qty": 0.0,
+        "staging_qty": 6.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -5804,26 +5519,22 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "24kV 5kA type LAZ-P24 Private",
       "state": "has_stock",
-      "qty": 1521.0,
-      "backlog": 103.0,
-      "available": 1418.0,
+      "qty": 1457.0,
+      "backlog": 100.0,
+      "available": 1357.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 864.0
+          "qty": 824.0
         },
         {
           "code": "FG21",
-          "qty": 627.0
+          "qty": 621.0
         },
         {
           "code": "FMTO",
-          "qty": 24.0
-        },
-        {
-          "code": "FMTS",
-          "qty": 3.0
+          "qty": 9.0
         },
         {
           "code": "W4-1",
@@ -5912,16 +5623,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07367",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 6.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07457",
           "job": null,
           "customer": "CS07785",
@@ -5972,17 +5673,17 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07730",
+          "doc_id": "CTR-2026-07746",
           "job": null,
-          "customer": "CS07785",
-          "quantity": 6.0,
+          "customer": "CS09004",
+          "quantity": 9.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07746",
+          "doc_id": "CTR-2026-07765",
           "job": null,
           "customer": "CS09004",
           "quantity": 9.0,
@@ -5994,8 +5695,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 1491.0,
-        "staging_qty": 27.0,
+        "sellable_qty": 1445.0,
+        "staging_qty": 9.0,
         "elsewhere_qty": 3.0
       }
     },
@@ -6100,9 +5801,9 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "30kV 5kA type LAZ-P30 Private",
       "state": "has_stock",
-      "qty": 589.0,
-      "backlog": 48.0,
-      "available": 541.0,
+      "qty": 559.0,
+      "backlog": 28.0,
+      "available": 531.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -6111,11 +5812,11 @@
         },
         {
           "code": "FG01",
-          "qty": 160.0
+          "qty": 210.0
         },
         {
           "code": "FG21",
-          "qty": 320.0
+          "qty": 240.0
         }
       ],
       "backlog_rows": [
@@ -6168,21 +5869,11 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07681",
-          "job": null,
-          "customer": "CS00894",
-          "quantity": 20.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 480.0,
+        "sellable_qty": 450.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 109.0
       }
@@ -6277,22 +5968,11 @@
       "description": "30kV 5kA type LAZ-P30 Extra HP",
       "state": "zero_stock",
       "qty": 0.0,
-      "backlog": 9.0,
-      "available": -9.0,
+      "backlog": 0.0,
+      "available": 0.0,
       "in_forecast_scope": true,
       "by_warehouse": [],
-      "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07681",
-          "job": null,
-          "customer": "CS00894",
-          "quantity": 9.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        }
-      ],
+      "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
@@ -6492,9 +6172,9 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "21kV 10kA Cl.1 type PAZ-P21-1",
       "state": "has_stock",
-      "qty": 274.0,
-      "backlog": 51.0,
-      "available": 223.0,
+      "qty": 270.0,
+      "backlog": 57.0,
+      "available": 213.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -6503,15 +6183,11 @@
         },
         {
           "code": "FG01",
-          "qty": 65.0
+          "qty": 62.0
         },
         {
           "code": "FG21",
-          "qty": 135.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 18.0
+          "qty": 152.0
         },
         {
           "code": "W4-1",
@@ -6570,16 +6246,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07649",
-          "job": null,
-          "customer": "CS04858",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07712",
           "job": null,
           "customer": "CS02411",
@@ -6590,20 +6256,20 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07726",
+          "doc_id": "CTR-2026-07807",
           "job": null,
-          "customer": "CS05727",
-          "quantity": 3.0,
+          "customer": "CS07993",
+          "quantity": 12.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-09",
+          "plan_delivery_date": "2026-12-09",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 200.0,
-        "staging_qty": 18.0,
+        "sellable_qty": 214.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 56.0
       }
     },
@@ -6634,22 +6300,26 @@
       "type": "Medium Voltage Surge Arrester",
       "description": "24kV 10kA Cl.1 type PAZ-P24-1",
       "state": "has_stock",
-      "qty": 198.0,
-      "backlog": 27.0,
-      "available": 171.0,
+      "qty": 199.0,
+      "backlog": 36.0,
+      "available": 163.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 105.0
+          "qty": 78.0
         },
         {
           "code": "FG21",
-          "qty": 72.0
+          "qty": 111.0
         },
         {
           "code": "FMTO",
-          "qty": 21.0
+          "qty": 9.0
+        },
+        {
+          "code": "W4-1",
+          "qty": 1.0
         }
       ],
       "backlog_rows": [
@@ -6669,16 +6339,26 @@
           "customer": "CS10219",
           "quantity": 21.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 9.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 177.0,
-        "staging_qty": 21.0,
-        "elsewhere_qty": 0.0
+        "sellable_qty": 189.0,
+        "staging_qty": 9.0,
+        "elsewhere_qty": 1.0
       }
     },
     {
@@ -6811,21 +6491,16 @@
       "category": "Surge Arrester",
       "type": "Medium Voltage Surge Arrester",
       "description": "30kV 10kA Cl.1 type PAZ-P30-1 HP",
-      "state": "has_stock",
-      "qty": 3.0,
+      "state": "zero_stock",
+      "qty": 0.0,
       "backlog": 0.0,
-      "available": 3.0,
+      "available": 0.0,
       "in_forecast_scope": true,
-      "by_warehouse": [
-        {
-          "code": "FG21",
-          "qty": 3.0
-        }
-      ],
+      "by_warehouse": [],
       "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 3.0,
+        "sellable_qty": 0.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -7107,11 +6782,11 @@
         },
         {
           "code": "FG01",
-          "qty": 52.0
+          "qty": 92.0
         },
         {
           "code": "FG21",
-          "qty": 68.0
+          "qty": 28.0
         },
         {
           "code": "FMTO",
@@ -7633,22 +7308,11 @@
       "description": "20 Watt Model 435",
       "state": "zero_stock",
       "qty": 0.0,
-      "backlog": 2.0,
-      "available": -2.0,
+      "backlog": 0.0,
+      "available": 0.0,
       "in_forecast_scope": true,
       "by_warehouse": [],
-      "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-07721",
-          "job": null,
-          "customer": "CS03214",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        }
-      ],
+      "backlog_rows": [],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
@@ -7688,15 +7352,11 @@
       "type": "LED Street light",
       "description": "20 Watt Model Complete set",
       "state": "has_stock",
-      "qty": 100.0,
-      "backlog": 176.0,
+      "qty": 4.0,
+      "backlog": 80.0,
       "available": -76.0,
       "in_forecast_scope": true,
       "by_warehouse": [
-        {
-          "code": "FG01",
-          "qty": 96.0
-        },
         {
           "code": "FG21",
           "qty": 4.0
@@ -7709,16 +7369,6 @@
           "customer": "CS10221",
           "quantity": 80.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07584",
-          "job": null,
-          "customer": "CS08695",
-          "quantity": 96.0,
-          "status": "Backlog",
           "delivery_date": "2026-12-11",
           "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
@@ -7726,7 +7376,7 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 100.0,
+        "sellable_qty": 4.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -7765,8 +7415,8 @@
           "customer": "CS10221",
           "quantity": 30.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -7987,8 +7637,8 @@
       "description": "SF6 GAS Load Break Switch 22kV 630A 12.5kA Option 1",
       "state": "zero_stock",
       "qty": 0.0,
-      "backlog": 2.0,
-      "available": -2.0,
+      "backlog": 4.0,
+      "available": -4.0,
       "in_forecast_scope": true,
       "by_warehouse": [],
       "backlog_rows": [
@@ -8000,6 +7650,16 @@
           "status": "Backlog",
           "delivery_date": "2026-12-15",
           "plan_delivery_date": "2026-12-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07807",
+          "job": null,
+          "customer": "CS07993",
+          "quantity": 2.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-09",
+          "plan_delivery_date": "2026-12-09",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -8089,8 +7749,8 @@
       "description": "SF6 GAS Load Break Switch 22kV 630A 12.5kA Option 5 ",
       "state": "has_stock",
       "qty": 2.0,
-      "backlog": 9.0,
-      "available": -7.0,
+      "backlog": 12.0,
+      "available": -10.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -8154,16 +7814,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07367",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07394",
           "job": null,
           "customer": "CS10452",
@@ -8191,6 +7841,46 @@
           "status": "Backlog",
           "delivery_date": "2027-01-15",
           "plan_delivery_date": "2027-01-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07763",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-15",
+          "plan_delivery_date": "2027-01-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07793",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07795",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -8227,17 +7917,12 @@
       "category": "Load Break Switch",
       "type": "24kV SF6 Gas Load Break Switch",
       "description": "SF6 GAS Load Break Switch 22kV 630A 12.5kA Option 7",
-      "state": "has_stock",
-      "qty": 1.0,
-      "backlog": 8.0,
-      "available": -7.0,
+      "state": "zero_stock",
+      "qty": 0.0,
+      "backlog": 10.0,
+      "available": -10.0,
       "in_forecast_scope": true,
-      "by_warehouse": [
-        {
-          "code": "FMTO",
-          "qty": 1.0
-        }
-      ],
+      "by_warehouse": [],
       "backlog_rows": [
         {
           "doc_id": "CTR-2026-04347",
@@ -8303,6 +7988,26 @@
           "doc_id": "CTR-2026-07351",
           "job": null,
           "customer": "CS06459",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07797",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07798",
+          "job": null,
+          "customer": "CS07785",
           "quantity": 1.0,
           "status": "Backlog",
           "delivery_date": "2026-12-21",
@@ -8725,18 +8430,14 @@
       "type": "24kV Solid Load Break Switch",
       "description": "24 kV POLE-MOUNTED SLBS AND TELECONTROL DEVICE WITH VT",
       "state": "has_stock",
-      "qty": 3.0,
-      "backlog": 10.0,
+      "qty": 1.0,
+      "backlog": 8.0,
       "available": -7.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
           "qty": 1.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 2.0
         }
       ],
       "backlog_rows": [
@@ -8808,16 +8509,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-02",
           "plan_delivery_date": "2026-12-21",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07400",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-03",
-          "plan_delivery_date": "2026-12-03",
           "backlog_from": "Cube_CES"
         },
         {
@@ -9603,8 +9294,8 @@
           "customer": "CS05033",
           "quantity": 1.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-28",
-          "plan_delivery_date": "2026-12-28",
+          "delivery_date": "2027-01-11",
+          "plan_delivery_date": "2027-01-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -10480,8 +10171,8 @@
           "customer": "CS09991",
           "quantity": 2.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         },
         {
@@ -10519,14 +10210,14 @@
       "type": "1 Phase Distribution Transformer",
       "description": "1 Phase 30kVA 19kV 480/240V Low Loss SC New Spec 047/2568",
       "state": "has_stock",
-      "qty": 4.0,
-      "backlog": 25.0,
-      "available": -21.0,
+      "qty": 13.0,
+      "backlog": 21.0,
+      "available": -8.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FMTS",
-          "qty": 4.0
+          "qty": 13.0
         }
       ],
       "backlog_rows": [
@@ -10545,16 +10236,6 @@
           "job": null,
           "customer": "CS10221",
           "quantity": 12.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06748",
-          "job": null,
-          "customer": "CS09167",
-          "quantity": 4.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
           "plan_delivery_date": "2026-12-11",
@@ -10594,7 +10275,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 4.0,
+        "staging_qty": 13.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -10605,14 +10286,14 @@
       "type": "1 Phase Distribution Transformer",
       "description": "1 Phase 30kVA 22kV 480/240V Low Loss SC New Spec 047/2568",
       "state": "has_stock",
-      "qty": 1.0,
-      "backlog": 76.0,
-      "available": -75.0,
+      "qty": 7.0,
+      "backlog": 73.0,
+      "available": -66.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FMTS",
-          "qty": 1.0
+          "qty": 7.0
         }
       ],
       "backlog_rows": [
@@ -10667,16 +10348,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-06406",
-          "job": null,
-          "customer": "CS03214",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06459",
           "job": null,
           "customer": "CS04704",
@@ -10684,16 +10355,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06526",
-          "job": null,
-          "customer": "CS10221",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -10950,7 +10611,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 1.0,
+        "staging_qty": 7.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -10960,12 +10621,17 @@
       "category": "Distribution Transformer",
       "type": "3 Phase Distribution Transformer",
       "description": "3 Phase 50kVA 22kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
-      "state": "zero_stock",
-      "qty": 0.0,
-      "backlog": 13.0,
-      "available": -13.0,
+      "state": "has_stock",
+      "qty": 7.0,
+      "backlog": 9.0,
+      "available": -2.0,
       "in_forecast_scope": true,
-      "by_warehouse": [],
+      "by_warehouse": [
+        {
+          "code": "FMTS",
+          "qty": 7.0
+        }
+      ],
       "backlog_rows": [
         {
           "doc_id": "CTR-2026-05560",
@@ -10995,26 +10661,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06865",
-          "job": null,
-          "customer": "CS06764",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07044",
-          "job": null,
-          "customer": "CS06764",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11051,7 +10697,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 0.0,
+        "staging_qty": 7.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -11062,14 +10708,14 @@
       "type": "3 Phase Distribution Transformer",
       "description": "3 Phase 100kVA 22kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
       "state": "has_stock",
-      "qty": 5.0,
-      "backlog": 93.0,
-      "available": -88.0,
+      "qty": 15.0,
+      "backlog": 88.0,
+      "available": -73.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FMTS",
-          "qty": 5.0
+          "qty": 15.0
         }
       ],
       "backlog_rows": [
@@ -11084,16 +10730,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-05806",
-          "job": null,
-          "customer": "CS03214",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06223",
           "job": null,
           "customer": "CS10496",
@@ -11101,16 +10737,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-16",
           "plan_delivery_date": "2026-12-16",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06299",
-          "job": null,
-          "customer": "CS06764",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11134,16 +10760,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-06372",
-          "job": null,
-          "customer": "CS09901",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06425",
           "job": null,
           "customer": "CS07782",
@@ -11161,16 +10777,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06526",
-          "job": null,
-          "customer": "CS10221",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11244,16 +10850,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-06753",
-          "job": null,
-          "customer": "CS09350",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06767",
           "job": null,
           "customer": "CS09901",
@@ -11309,8 +10905,8 @@
           "customer": "CS08296",
           "quantity": 1.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
+          "delivery_date": "2026-12-09",
+          "plan_delivery_date": "2026-12-09",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11428,16 +11024,6 @@
           "job": null,
           "customer": "CS04138",
           "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07094",
-          "job": null,
-          "customer": "CS06764",
-          "quantity": 1.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
           "plan_delivery_date": "2026-12-11",
@@ -11642,12 +11228,52 @@
           "delivery_date": "2026-12-28",
           "plan_delivery_date": "2026-12-28",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07759",
+          "job": null,
+          "customer": "CS06764",
+          "quantity": 2.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-04",
+          "plan_delivery_date": "2027-01-04",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07767",
+          "job": null,
+          "customer": "CS00305",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-25",
+          "plan_delivery_date": "2026-12-25",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07787",
+          "job": null,
+          "customer": "CS04138",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2027-02-01",
+          "plan_delivery_date": "2027-02-01",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07796",
+          "job": null,
+          "customer": "CS04766",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2027-02-01",
+          "plan_delivery_date": "2027-02-01",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 5.0,
+        "staging_qty": 15.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -11657,12 +11283,17 @@
       "category": "Distribution Transformer",
       "type": "3 Phase Distribution Transformer",
       "description": "3 Phase 160kVA 22kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
-      "state": "zero_stock",
-      "qty": 0.0,
-      "backlog": 27.0,
-      "available": -27.0,
+      "state": "has_stock",
+      "qty": 4.0,
+      "backlog": 26.0,
+      "available": -22.0,
       "in_forecast_scope": true,
-      "by_warehouse": [],
+      "by_warehouse": [
+        {
+          "code": "FMTS",
+          "qty": 4.0
+        }
+      ],
       "backlog_rows": [
         {
           "doc_id": "CTR-2026-05980",
@@ -11682,16 +11313,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-17",
           "plan_delivery_date": "2026-12-17",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06406",
-          "job": null,
-          "customer": "CS03214",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11751,7 +11372,7 @@
           "quantity": 1.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
+          "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
         },
         {
@@ -11938,7 +11559,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 0.0,
+        "staging_qty": 4.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -12071,8 +11692,8 @@
       "description": "3 Phase 50kVA 33kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
       "state": "zero_stock",
       "qty": 0.0,
-      "backlog": 7.0,
-      "available": -7.0,
+      "backlog": 10.0,
+      "available": -10.0,
       "in_forecast_scope": false,
       "by_warehouse": [],
       "backlog_rows": [
@@ -12115,6 +11736,26 @@
           "delivery_date": "2027-01-08",
           "plan_delivery_date": "2027-01-08",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07757",
+          "job": null,
+          "customer": "CS08985",
+          "quantity": 2.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-18",
+          "plan_delivery_date": "2027-01-18",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07758",
+          "job": null,
+          "customer": "CS08333",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-18",
+          "plan_delivery_date": "2027-01-18",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
@@ -12146,16 +11787,6 @@
           "doc_id": "CTR-2026-06619",
           "job": null,
           "customer": "CS10221",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06714",
-          "job": null,
-          "customer": "CS10212",
           "quantity": 2.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
@@ -12251,6 +11882,16 @@
           "delivery_date": "2027-01-08",
           "plan_delivery_date": "2027-01-08",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07806",
+          "job": null,
+          "customer": "CS00285",
+          "quantity": 2.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-04",
+          "plan_delivery_date": "2027-01-04",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
@@ -12267,14 +11908,14 @@
       "type": "3 Phase Distribution Transformer",
       "description": "3 Phase 160kVA 33kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
       "state": "has_stock",
-      "qty": 3.0,
-      "backlog": 42.0,
-      "available": -39.0,
+      "qty": 4.0,
+      "backlog": 39.0,
+      "available": -35.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FMTS",
-          "qty": 3.0
+          "qty": 4.0
         }
       ],
       "backlog_rows": [
@@ -12299,16 +11940,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-06442",
-          "job": null,
-          "customer": "CS09784",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06611",
           "job": null,
           "customer": "CS00276",
@@ -12322,26 +11953,6 @@
           "doc_id": "CTR-2026-06619",
           "job": null,
           "customer": "CS10221",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06701",
-          "job": null,
-          "customer": "CS10212",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-09",
-          "plan_delivery_date": "2026-12-09",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06746",
-          "job": null,
-          "customer": "CS05661",
           "quantity": 1.0,
           "status": "Backlog",
           "delivery_date": "2026-12-11",
@@ -12384,8 +11995,8 @@
           "customer": "CS00285",
           "quantity": 1.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
+          "delivery_date": "2026-12-15",
+          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         },
         {
@@ -12702,7 +12313,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 3.0,
+        "staging_qty": 4.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -12714,8 +12325,8 @@
       "description": "3 Phase 250kVA 33kV 416/240V Dyn11 Very Low Loss SC New Spec 035/2568",
       "state": "has_stock",
       "qty": 2.0,
-      "backlog": 75.0,
-      "available": -73.0,
+      "backlog": 73.0,
+      "available": -71.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -12725,16 +12336,6 @@
       ],
       "backlog_rows": [
         {
-          "doc_id": "CTR-2026-06399",
-          "job": null,
-          "customer": "CS07050",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-11",
-          "plan_delivery_date": "2026-12-11",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06641",
           "job": null,
           "customer": "CS08224",
@@ -12742,16 +12343,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-16",
           "plan_delivery_date": "2026-12-16",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06648",
-          "job": null,
-          "customer": "CS07897",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-09",
-          "plan_delivery_date": "2026-12-09",
           "backlog_from": "Cube_CES"
         },
         {
@@ -14638,17 +14229,21 @@
       "description": "VOL-24 : 22000/110V, 50VA, Cl.0.5 (Private)",
       "state": "has_stock",
       "qty": 35.0,
-      "backlog": 372.0,
-      "available": -337.0,
+      "backlog": 368.0,
+      "available": -333.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 4.0
+          "qty": 6.0
         },
         {
           "code": "FG27",
-          "qty": 29.0
+          "qty": 23.0
+        },
+        {
+          "code": "FMTS",
+          "qty": 4.0
         },
         {
           "code": "WH27",
@@ -14765,22 +14360,12 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07667",
-          "job": null,
-          "customer": "CS10660",
-          "quantity": 4.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 33.0,
-        "staging_qty": 0.0,
+        "sellable_qty": 29.0,
+        "staging_qty": 4.0,
         "elsewhere_qty": 2.0
       }
     },
@@ -14856,9 +14441,9 @@
       "type": "Voltage Transformer Type VOL",
       "description": "VOL-24 : 22000/230V, 500VA, Cl.3",
       "state": "has_stock",
-      "qty": 5.0,
-      "backlog": 2.0,
-      "available": 3.0,
+      "qty": 3.0,
+      "backlog": 3.0,
+      "available": 0.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -14867,7 +14452,7 @@
         },
         {
           "code": "WH22",
-          "qty": 4.0
+          "qty": 2.0
         }
       ],
       "backlog_rows": [
@@ -14880,11 +14465,21 @@
           "delivery_date": "2027-01-08",
           "plan_delivery_date": "2027-01-08",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5.0,
+        "sellable_qty": 3.0,
         "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
@@ -15084,22 +14679,26 @@
       "type": "Voltage Transformer Type VOG",
       "description": "VOG-242 : 22000/√3:110/√3&110/√3V 50VA, Cl.0.5&3P (yn0&yn0)",
       "state": "has_stock",
-      "qty": 26.0,
-      "backlog": 40.0,
-      "available": -14.0,
+      "qty": 22.0,
+      "backlog": 45.0,
+      "available": -23.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 6.0
+          "qty": 4.0
         },
         {
           "code": "FG27",
-          "qty": 17.0
+          "qty": 15.0
+        },
+        {
+          "code": "FMTO",
+          "qty": 1.0
         },
         {
           "code": "FMTS",
-          "qty": 3.0
+          "qty": 2.0
         }
       ],
       "backlog_rows": [
@@ -15354,16 +14953,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07532",
-          "job": null,
-          "customer": "CS09102",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-07539",
           "job": null,
           "customer": "CS07785",
@@ -15381,26 +14970,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-04",
           "plan_delivery_date": "2026-12-18",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07617",
-          "job": null,
-          "customer": "CS05529",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2027-01-15",
-          "plan_delivery_date": "2027-01-15",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07649",
-          "job": null,
-          "customer": "CS04858",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
           "backlog_from": "Cube_CES"
         },
         {
@@ -15462,11 +15031,51 @@
           "delivery_date": "2026-12-21",
           "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07763",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-15",
+          "plan_delivery_date": "2027-01-15",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07794",
+          "job": null,
+          "customer": "CS10202",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-25",
+          "plan_delivery_date": "2026-12-25",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07800",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 5.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 23.0,
+        "sellable_qty": 19.0,
         "staging_qty": 3.0,
         "elsewhere_qty": 0.0
       }
@@ -15477,17 +15086,12 @@
       "category": "Instrument Transformer (Oil Type)",
       "type": "Voltage Transformer Type VOG",
       "description": "VOG-242 : 22000/√3:110/√3V 50VA, Cl.0.5",
-      "state": "has_stock",
-      "qty": 1.0,
+      "state": "zero_stock",
+      "qty": 0.0,
       "backlog": 2.0,
-      "available": -1.0,
+      "available": -2.0,
       "in_forecast_scope": true,
-      "by_warehouse": [
-        {
-          "code": "FMTO",
-          "qty": 1.0
-        }
-      ],
+      "by_warehouse": [],
       "backlog_rows": [
         {
           "doc_id": "CTR-2021-04202",
@@ -15513,7 +15117,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 1.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -15648,7 +15252,11 @@
         },
         {
           "code": "FG27",
-          "qty": 4.0
+          "qty": 2.0
+        },
+        {
+          "code": "FMTS",
+          "qty": 2.0
         }
       ],
       "backlog_rows": [
@@ -15735,8 +15343,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5.0,
-        "staging_qty": 0.0,
+        "sellable_qty": 3.0,
+        "staging_qty": 2.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -15788,8 +15396,8 @@
       "description": "VOG-362-P : For LBS Op.7",
       "state": "has_stock",
       "qty": 1.0,
-      "backlog": 8.0,
-      "available": -7.0,
+      "backlog": 7.0,
+      "available": -6.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -15798,16 +15406,6 @@
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-06852",
-          "job": null,
-          "customer": "CS00209",
-          "quantity": 2.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-02",
-          "plan_delivery_date": "2026-12-02",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07343",
           "job": null,
@@ -15866,6 +15464,16 @@
           "status": "Backlog",
           "delivery_date": "2026-12-30",
           "plan_delivery_date": "2026-12-30",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07808",
+          "job": null,
+          "customer": "CS09865",
+          "quantity": 1.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -15985,9 +15593,9 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 30/5A, 30VA, Cl.0.5",
       "state": "has_stock",
-      "qty": 6.0,
-      "backlog": 15.0,
-      "available": -9.0,
+      "qty": 11.0,
+      "backlog": 10.0,
+      "available": 1.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -15996,7 +15604,7 @@
         },
         {
           "code": "FMTS",
-          "qty": 3.0
+          "qty": 8.0
         }
       ],
       "backlog_rows": [
@@ -16039,22 +15647,12 @@
           "delivery_date": "2026-12-18",
           "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07667",
-          "job": null,
-          "customer": "CS10660",
-          "quantity": 5.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 3.0,
-        "staging_qty": 3.0,
+        "staging_qty": 8.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -16065,22 +15663,18 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 50/5A, 30VA, Cl.0.5",
       "state": "has_stock",
-      "qty": 15.0,
-      "backlog": 20.0,
-      "available": -5.0,
+      "qty": 9.0,
+      "backlog": 23.0,
+      "available": -14.0,
       "in_forecast_scope": true,
       "by_warehouse": [
-        {
-          "code": "FG01",
-          "qty": 3.0
-        },
         {
           "code": "FG27",
           "qty": 6.0
         },
         {
           "code": "FMTS",
-          "qty": 6.0
+          "qty": 3.0
         }
       ],
       "backlog_rows": [
@@ -16145,20 +15739,30 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-07726",
+          "doc_id": "CTR-2026-07794",
           "job": null,
-          "customer": "CS05727",
+          "customer": "CS10202",
           "quantity": 3.0,
           "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
+          "delivery_date": "2026-12-25",
+          "plan_delivery_date": "2026-12-25",
+          "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07800",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
           "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 9.0,
-        "staging_qty": 6.0,
+        "sellable_qty": 6.0,
+        "staging_qty": 3.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -16169,14 +15773,14 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 75/5A, 30VA, Cl.0.5",
       "state": "has_stock",
-      "qty": 29.0,
-      "backlog": 15.0,
+      "qty": 26.0,
+      "backlog": 12.0,
       "available": 14.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 7.0
+          "qty": 4.0
         },
         {
           "code": "FG27",
@@ -16217,21 +15821,11 @@
           "delivery_date": "2026-12-15",
           "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07649",
-          "job": null,
-          "customer": "CS04858",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
-          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 26.0,
+        "sellable_qty": 23.0,
         "staging_qty": 3.0,
         "elsewhere_qty": 0.0
       }
@@ -16243,22 +15837,18 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 100/5A, 30VA, Cl.0.5",
       "state": "has_stock",
-      "qty": 38.0,
-      "backlog": 23.0,
-      "available": 15.0,
+      "qty": 29.0,
+      "backlog": 26.0,
+      "available": 3.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 6.0
+          "qty": 3.0
         },
         {
           "code": "FG27",
-          "qty": 27.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 3.0
+          "qty": 24.0
         },
         {
           "code": "WH27",
@@ -16294,16 +15884,6 @@
           "status": "Backlog",
           "delivery_date": "2027-01-08",
           "plan_delivery_date": "2027-01-08",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07532",
-          "job": null,
-          "customer": "CS09102",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
           "backlog_from": "Cube_CES"
         },
         {
@@ -16345,12 +15925,22 @@
           "delivery_date": "2026-12-21",
           "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07800",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 6.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 33.0,
-        "staging_qty": 3.0,
+        "sellable_qty": 27.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 2.0
       }
     },
@@ -16362,8 +15952,8 @@
       "description": "COL-24 : 150/5A, 30VA, Cl.0.5",
       "state": "has_stock",
       "qty": 1.0,
-      "backlog": 8.0,
-      "available": -7.0,
+      "backlog": 11.0,
+      "available": -10.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -16401,6 +15991,16 @@
           "delivery_date": "2026-12-16",
           "plan_delivery_date": "2026-12-16",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07800",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
@@ -16418,8 +16018,8 @@
       "description": "COL-24 : 200/5A, 30VA, Cl.0.5",
       "state": "has_stock",
       "qty": 7.0,
-      "backlog": 23.0,
-      "available": -16.0,
+      "backlog": 26.0,
+      "available": -19.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -16511,6 +16111,16 @@
           "delivery_date": "2026-12-21",
           "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07800",
+          "job": null,
+          "customer": "CS07785",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
@@ -16580,11 +16190,11 @@
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 3.0
+          "qty": 5.0
         },
         {
           "code": "FG27",
-          "qty": 24.0
+          "qty": 22.0
         }
       ],
       "backlog_rows": [
@@ -16650,7 +16260,11 @@
       "by_warehouse": [
         {
           "code": "FG27",
-          "qty": 5.0
+          "qty": 2.0
+        },
+        {
+          "code": "FMTO",
+          "qty": 3.0
         }
       ],
       "backlog_rows": [
@@ -16667,8 +16281,8 @@
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 5.0,
-        "staging_qty": 0.0,
+        "sellable_qty": 2.0,
+        "staging_qty": 3.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -16973,9 +16587,9 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 200:5/5A, 30VA, Cl.0.5&5P20 (2 Core)",
       "state": "has_stock",
-      "qty": 15.0,
-      "backlog": 9.0,
-      "available": 6.0,
+      "qty": 9.0,
+      "backlog": 12.0,
+      "available": -3.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
@@ -16984,10 +16598,6 @@
         },
         {
           "code": "FG27",
-          "qty": 6.0
-        },
-        {
-          "code": "FMTO",
           "qty": 6.0
         }
       ],
@@ -17021,12 +16631,22 @@
           "delivery_date": "2026-12-10",
           "plan_delivery_date": "2026-12-10",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07765",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-18",
+          "plan_delivery_date": "2026-12-18",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 9.0,
-        "staging_qty": 6.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -17057,11 +16677,15 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 300:5/5A, 30VA, Cl.0.5&5P20 (2 Core)",
       "state": "has_stock",
-      "qty": 3.0,
-      "backlog": 18.0,
-      "available": -15.0,
+      "qty": 12.0,
+      "backlog": 21.0,
+      "available": -9.0,
       "in_forecast_scope": true,
       "by_warehouse": [
+        {
+          "code": "FG27",
+          "qty": 9.0
+        },
         {
           "code": "FMTO",
           "qty": 3.0
@@ -17127,11 +16751,21 @@
           "delivery_date": "2026-12-21",
           "plan_delivery_date": "2026-12-21",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07801",
+          "job": null,
+          "customer": "CS09528",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2026-12-21",
+          "plan_delivery_date": "2026-12-21",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
-        "sellable_qty": 0.0,
+        "sellable_qty": 9.0,
         "staging_qty": 3.0,
         "elsewhere_qty": 0.0
       }
@@ -17143,31 +16777,17 @@
       "type": "Current Transformer Type COL",
       "description": "COL-24 : 400:5/5A, 30VA, Cl.0.5&5P20 (2 Core)",
       "state": "has_stock",
-      "qty": 6.0,
-      "backlog": 4.0,
-      "available": 2.0,
+      "qty": 5.0,
+      "backlog": 6.0,
+      "available": -1.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG27",
           "qty": 5.0
-        },
-        {
-          "code": "FMTO",
-          "qty": 1.0
         }
       ],
       "backlog_rows": [
-        {
-          "doc_id": "CTR-2026-04778",
-          "job": null,
-          "customer": "CS07785",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
-          "backlog_from": "Cube_CES"
-        },
         {
           "doc_id": "CTR-2026-07096",
           "job": null,
@@ -17177,12 +16797,22 @@
           "delivery_date": "2027-01-08",
           "plan_delivery_date": "2027-01-08",
           "backlog_from": "Cube_CES"
+        },
+        {
+          "doc_id": "CTR-2026-07763",
+          "job": null,
+          "customer": "CS09004",
+          "quantity": 3.0,
+          "status": "Backlog",
+          "delivery_date": "2027-01-15",
+          "plan_delivery_date": "2027-01-15",
+          "backlog_from": "Cube_CES"
         }
       ],
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 5.0,
-        "staging_qty": 1.0,
+        "staging_qty": 0.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -17359,12 +16989,17 @@
       "category": "Instrument Transformer (Oil Type)",
       "type": "Current Transformer Type COL",
       "description": "COL-36 : 100/5A, 30VA, Cl.0.5",
-      "state": "zero_stock",
-      "qty": 0.0,
+      "state": "has_stock",
+      "qty": 6.0,
       "backlog": 12.0,
-      "available": -12.0,
+      "available": -6.0,
       "in_forecast_scope": true,
-      "by_warehouse": [],
+      "by_warehouse": [
+        {
+          "code": "FMTS",
+          "qty": 6.0
+        }
+      ],
       "backlog_rows": [
         {
           "doc_id": "CTR-2026-07231",
@@ -17410,7 +17045,7 @@
       "sellable_split": {
         "not_assessed": false,
         "sellable_qty": 0.0,
-        "staging_qty": 0.0,
+        "staging_qty": 6.0,
         "elsewhere_qty": 0.0
       }
     },
@@ -17855,18 +17490,18 @@
       "type": "SLOC/D",
       "description": "22 kV DS 630A type: SLOC/D 27-630 (PEA) 1040050001",
       "state": "has_stock",
-      "qty": 13.0,
-      "backlog": 35.0,
-      "available": -22.0,
+      "qty": 51.0,
+      "backlog": 24.0,
+      "available": 27.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 10.0
+          "qty": 40.0
         },
         {
-          "code": "FMTS",
-          "qty": 3.0
+          "code": "FMTO",
+          "qty": 11.0
         }
       ],
       "backlog_rows": [
@@ -17908,16 +17543,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-16",
           "plan_delivery_date": "2026-12-16",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07667",
-          "job": null,
-          "customer": "CS10660",
-          "quantity": 11.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-04",
-          "plan_delivery_date": "2026-12-04",
           "backlog_from": "Cube_CES"
         }
       ],
@@ -18011,14 +17636,14 @@
       "type": "SLOC/D",
       "description": "38 kV DS 630A type: SLOC/D 38-630 (Substation)",
       "state": "has_stock",
-      "qty": 17.0,
-      "backlog": 15.0,
+      "qty": 14.0,
+      "backlog": 12.0,
       "available": 2.0,
       "in_forecast_scope": true,
       "by_warehouse": [
         {
           "code": "FG01",
-          "qty": 17.0
+          "qty": 14.0
         }
       ],
       "backlog_rows": [
@@ -18030,16 +17655,6 @@
           "status": "Backlog",
           "delivery_date": "2026-12-25",
           "plan_delivery_date": "2026-12-25",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-07681",
-          "job": null,
-          "customer": "CS00894",
-          "quantity": 3.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-08",
-          "plan_delivery_date": "2026-12-08",
           "backlog_from": "Cube_CES"
         },
         {
@@ -18241,8 +17856,8 @@
       "description": "115 kV ABS type CBD 123-2000 CL100 (Complete)",
       "state": "zero_stock",
       "qty": 0.0,
-      "backlog": 23.0,
-      "available": -23.0,
+      "backlog": 20.0,
+      "available": -20.0,
       "in_forecast_scope": true,
       "by_warehouse": [],
       "backlog_rows": [
@@ -18254,16 +17869,6 @@
           "status": "Backlog",
           "delivery_date": "2026-11-30",
           "plan_delivery_date": "2026-11-30",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-00007",
-          "job": null,
-          "customer": "CS02411",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2026-12-15",
-          "plan_delivery_date": "2026-12-15",
           "backlog_from": "Cube_CES"
         },
         {
@@ -18327,16 +17932,6 @@
           "backlog_from": "Cube_CES"
         },
         {
-          "doc_id": "CTR-2026-04917",
-          "job": null,
-          "customer": "CS07762",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2027-03-31",
-          "plan_delivery_date": "2027-03-31",
-          "backlog_from": "Cube_CES"
-        },
-        {
           "doc_id": "CTR-2026-06152",
           "job": null,
           "customer": "CS02411",
@@ -18364,16 +17959,6 @@
           "status": "Backlog",
           "delivery_date": "2026-11-30",
           "plan_delivery_date": "2026-11-30",
-          "backlog_from": "Cube_CES"
-        },
-        {
-          "doc_id": "CTR-2026-06490",
-          "job": null,
-          "customer": "CS00523",
-          "quantity": 1.0,
-          "status": "Backlog",
-          "delivery_date": "2027-03-31",
-          "plan_delivery_date": "2027-03-31",
           "backlog_from": "Cube_CES"
         },
         {
